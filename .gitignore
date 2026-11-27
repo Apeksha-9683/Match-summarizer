@@ -1,0 +1,5 @@
+*.mp4
+*.wav
+*.pt
+.venv/
+__pycache__/
