@@ -39,7 +39,16 @@ def template_summary(events: list) -> str:
         f"The first wicket came at {format_time(first_wicket['t'])} and was {first_wicket_phrase}.",
         f"In total, {confirmed_count} events were {CONFIRMED_PHRASE} and {text_only_count} were {TEXT_ONLY_PHRASE}.",
     ]
-    return " ".join(sentences)
+    paragraph = " ".join(sentences)
+
+    bullets = []
+    for e in sorted(events, key=lambda e: e["t"]):
+        t = format_time(float(e["t"]))
+        label = e.get("label", "")
+        status = "confirmed" if e.get("confidence") == 1.0 else "commentator only"
+        bullets.append(f"- [{t}] {label} ({status})")
+
+    return paragraph + "\n\n" + "\n".join(bullets) + "\n"
 
 
 def main() -> int:
