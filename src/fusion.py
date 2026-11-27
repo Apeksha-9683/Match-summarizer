@@ -9,39 +9,28 @@ EVENTS_PATH = Path(__file__).resolve().parent.parent / "events.json"
 
 
 def fuse(audio_peaks: list, kw_events: list, window: float = 15) -> list:
-    items = []
-    for peak in audio_peaks:
-        items.append({"t": float(peak), "label": "HIGHLIGHT", "src": "audio"})
-    for event in kw_events:
-        items.append({"t": float(event["t"]), "label": event["label"], "src": event["src"]})
-    items.sort(key=lambda i: i["t"])
-    clusters = []
-    current = []
-    prev_t = None
-    for item in items:
-        if current and item["t"] - prev_t > window:
-            clusters.append(current)
-            current = []
-        current.append(item)
-        prev_t = item["t"]
-    if current:
-        clusters.append(current)
     events = []
-    for cluster in clusters:
-        sources = {item["src"] for item in cluster}
-        kw_items = [item for item in cluster if item["src"] == "text"]
-        if "audio" not in sources or not kw_items:
-            continue
-        label = min(kw_items, key=lambda i: i["t"])["label"]
+    for event in kw_events:
+        t = float(event["t"])
+        label = event["label"]
+        confirmed = any(t - 5.0 <= float(peak) <= t + 20.0 for peak in audio_peaks)
         events.append(
             {
-                "t": cluster[0]["t"],
+                "t": t,
                 "label": label,
-                "confidence": len(sources) / 2,
-                "sources": sorted(sources),
+                "confidence": 1.0 if confirmed else 0.5,
+                "sources": ["audio", "text"] if confirmed else ["text"],
             }
         )
-    return events
+    merged = []
+    last_by_label = {}
+    for event in sorted(events, key=lambda e: e["t"]):
+        prev = last_by_label.get(event["label"])
+        if prev is not None and event["t"] - prev["t"] <= 20:
+            continue
+        merged.append(event)
+        last_by_label[event["label"]] = event
+    return merged
 
 
 def main() -> int:
@@ -63,6 +52,10 @@ def main() -> int:
     events = fuse(peaks, kw_events, window=15)
     with open(EVENTS_PATH, "w") as f:
         json.dump(events, f, indent=2)
+    confirmed = [e for e in events if e["sources"] == ["audio", "text"]]
+    text_only = [e for e in events if e["sources"] == ["text"]]
+    print(f"Confirmed events: {len(confirmed)}")
+    print(f"Text-only events: {len(text_only)}")
     for event in events:
         print(event)
     return 0

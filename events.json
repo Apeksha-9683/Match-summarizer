@@ -1,6 +1,6 @@
 [
   {
-    "t": 16.0,
+    "t": 16.48,
     "label": "SIX",
     "confidence": 1.0,
     "sources": [
@@ -9,8 +9,34 @@
     ]
   },
   {
-    "t": 97.0,
+    "t": 43.0,
+    "label": "SIX",
+    "confidence": 0.5,
+    "sources": [
+      "text"
+    ]
+  },
+  {
+    "t": 80.0,
+    "label": "WICKET",
+    "confidence": 1.0,
+    "sources": [
+      "audio",
+      "text"
+    ]
+  },
+  {
+    "t": 115.0,
     "label": "FOUR",
+    "confidence": 1.0,
+    "sources": [
+      "audio",
+      "text"
+    ]
+  },
+  {
+    "t": 119.0,
+    "label": "WICKET",
     "confidence": 1.0,
     "sources": [
       "audio",
@@ -27,11 +53,68 @@
     ]
   },
   {
-    "t": 249.0,
+    "t": 169.0,
+    "label": "SIX",
+    "confidence": 1.0,
+    "sources": [
+      "audio",
+      "text"
+    ]
+  },
+  {
+    "t": 254.0,
     "label": "FOUR",
     "confidence": 1.0,
     "sources": [
       "audio",
+      "text"
+    ]
+  },
+  {
+    "t": 311.68,
+    "label": "SIX",
+    "confidence": 0.5,
+    "sources": [
+      "text"
+    ]
+  },
+  {
+    "t": 339.32,
+    "label": "FIFTY",
+    "confidence": 0.5,
+    "sources": [
+      "text"
+    ]
+  },
+  {
+    "t": 357.84000000000003,
+    "label": "FOUR",
+    "confidence": 0.5,
+    "sources": [
+      "text"
+    ]
+  },
+  {
+    "t": 359.96,
+    "label": "WICKET",
+    "confidence": 0.5,
+    "sources": [
+      "text"
+    ]
+  },
+  {
+    "t": 386.48,
+    "label": "FIFTY",
+    "confidence": 0.5,
+    "sources": [
+      "text"
+    ]
+  },
+  {
+    "t": 399.56,
+    "label": "FOUR",
+    "confidence": 0.5,
+    "sources": [
       "text"
     ]
   }
