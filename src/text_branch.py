@@ -26,8 +26,13 @@ PATTERNS = {
     "FIFTY": re.compile(r"\b(fifty|half century|50)\b", re.IGNORECASE),
 }
 
+WICKET_EXCLUDE = re.compile(
+    r"mid-?wicket|down the wicket|wicket-?keeper",
+    re.IGNORECASE,
+)
+
 GUARD = re.compile(
-    r"\b(not out|dropped|miss(?:ed|es)?|no ball|free hit|review|checking|four over|six ball|needs four|needs six)\b",
+    r"\b(not out|dropped|miss(?:ed|es)?|no ball|free hit|review|checking|four over|six ball|needs four|needs six|six-four|sixers|so far|in the over|caught in)\b",
     re.IGNORECASE,
 )
 
@@ -53,17 +58,34 @@ def keyword_events(segments: list) -> list:
         text = segment.get("text", "")
         if GUARD.search(text):
             continue
+        best_label = None
+        best_start = None
         for label, pattern in PATTERNS.items():
-            if pattern.search(text):
-                events.append(
-                    {
-                        "t": segment["start"],
-                        "label": label,
-                        "src": "text",
-                        "text": text,
-                    }
-                )
-    return events
+            cleaned = WICKET_EXCLUDE.sub(" ", text) if label == "WICKET" else text
+            match = pattern.search(cleaned)
+            if match is None:
+                continue
+            if best_label is None or match.start() < best_start:
+                best_label = label
+                best_start = match.start()
+        if best_label is not None:
+            events.append(
+                {
+                    "t": segment["start"],
+                    "label": best_label,
+                    "src": "text",
+                    "text": text,
+                }
+            )
+    merged = []
+    last_by_label = {}
+    for event in sorted(events, key=lambda e: e["t"]):
+        prev = last_by_label.get(event["label"])
+        if prev is not None and event["t"] - prev["t"] <= 20:
+            continue
+        merged.append(event)
+        last_by_label[event["label"]] = event
+    return merged
 
 
 def main() -> int:

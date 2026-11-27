@@ -1,0 +1,38 @@
+[
+  {
+    "t": 16.0,
+    "label": "SIX",
+    "confidence": 1.0,
+    "sources": [
+      "audio",
+      "text"
+    ]
+  },
+  {
+    "t": 97.0,
+    "label": "FOUR",
+    "confidence": 1.0,
+    "sources": [
+      "audio",
+      "text"
+    ]
+  },
+  {
+    "t": 149.0,
+    "label": "FOUR",
+    "confidence": 1.0,
+    "sources": [
+      "audio",
+      "text"
+    ]
+  },
+  {
+    "t": 249.0,
+    "label": "FOUR",
+    "confidence": 1.0,
+    "sources": [
+      "audio",
+      "text"
+    ]
+  }
+]

@@ -6,46 +6,16 @@
     "text": " Time, that's got to go, it is all the way."
   },
   {
-    "t": 37.0,
-    "label": "WICKET",
-    "src": "text",
-    "text": " Two-sixers caught in bold and a little bit of relief there from Henry."
-  },
-  {
     "t": 43.0,
     "label": "SIX",
     "src": "text",
     "text": " Gives a bit of fly. That goes all the way. That'll help him."
   },
   {
-    "t": 48.0,
-    "label": "SIX",
-    "src": "text",
-    "text": " Six for Jake. Up into the second tier, something out of the middle of the bat."
-  },
-  {
-    "t": 57.0,
-    "label": "SIX",
-    "src": "text",
-    "text": " That's in the second tier as well. Second six for Fraser McGurk."
-  },
-  {
-    "t": 63.0,
-    "label": "WICKET",
-    "src": "text",
-    "text": " Gets it up on that. That's over mid-wicket. This could be the third one for him."
-  },
-  {
     "t": 80.0,
     "label": "WICKET",
     "src": "text",
     "text": " Second wicket down for the Australians."
-  },
-  {
-    "t": 83.0,
-    "label": "WICKET",
-    "src": "text",
-    "text": " Oh, better calling that's out of his. Wow, what happened there?"
   },
   {
     "t": 115.0,
@@ -84,30 +54,6 @@
     "text": " Third six for him tonight."
   },
   {
-    "t": 313.6,
-    "label": "SIX",
-    "src": "text",
-    "text": " Six-four on the over."
-  },
-  {
-    "t": 313.6,
-    "label": "FOUR",
-    "src": "text",
-    "text": " Six-four on the over."
-  },
-  {
-    "t": 320.68,
-    "label": "SIX",
-    "src": "text",
-    "text": " Six-four, fourth."
-  },
-  {
-    "t": 320.68,
-    "label": "FOUR",
-    "src": "text",
-    "text": " Six-four, fourth."
-  },
-  {
     "t": 339.32,
     "label": "FIFTY",
     "src": "text",
@@ -126,51 +72,15 @@
     "text": " That's gone about 110, 115."
   },
   {
-    "t": 372.48,
-    "label": "SIX",
-    "src": "text",
-    "text": " Cheetahs and Deaston Six has hit so far."
-  },
-  {
     "t": 386.48,
     "label": "FIFTY",
     "src": "text",
     "text": " And he brings up the 50 for him."
   },
   {
-    "t": 390.71999999999997,
-    "label": "FOUR",
-    "src": "text",
-    "text": " Four-sixers in the over."
-  },
-  {
-    "t": 392.08,
-    "label": "FIFTY",
-    "src": "text",
-    "text": " He brings up his 50."
-  },
-  {
-    "t": 395.36,
-    "label": "WICKET",
-    "src": "text",
-    "text": " So full toss, mid-on, mid-wicket."
-  },
-  {
     "t": 399.56,
     "label": "FOUR",
     "src": "text",
     "text": " And it's a big boundary up there."
-  },
-  {
-    "t": 452.56,
-    "label": "WICKET",
-    "src": "text",
-    "text": " Goes down the wicket, takes on Midon."
-  },
-  {
-    "t": 457.12,
-    "label": "WICKET",
-    "src": "text",
-    "text": " Down the wicket, you think the field is coming into it,"
   }
 ]
