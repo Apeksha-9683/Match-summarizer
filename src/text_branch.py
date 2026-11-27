@@ -32,7 +32,7 @@ WICKET_EXCLUDE = re.compile(
 )
 
 GUARD = re.compile(
-    r"\b(not out|dropped|miss(?:ed|es)?|no ball|free hit|review|checking|four over|six ball|needs four|needs six|six-four|sixers|so far|in the over|caught in)\b",
+    r"\b(not out|dropped|miss(?:ed|es)?|no ball|free hit|review|checking|four over|six ball|needs four|needs six|six-four|sixers|so far|in the over|caught in|four down|three down|two down|five down)\b",
     re.IGNORECASE,
 )
 

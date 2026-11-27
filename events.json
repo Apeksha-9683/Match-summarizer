@@ -26,15 +26,6 @@
     ]
   },
   {
-    "t": 115.0,
-    "label": "FOUR",
-    "confidence": 1.0,
-    "sources": [
-      "audio",
-      "text"
-    ]
-  },
-  {
     "t": 119.0,
     "label": "WICKET",
     "confidence": 1.0,
