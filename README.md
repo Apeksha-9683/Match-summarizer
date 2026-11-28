@@ -68,9 +68,11 @@ Evaluated on one 8-minute highlights clip. A predicted event is correct if its l
 
 | Version | Precision | Recall | F1 |
 |---|---|---|---|
-| Confirmed only (audio + text) | [fill in] | [fill in] | [fill in] |
-| Commentator only (text) | [fill in] | [fill in] | [fill in] |
-| All events | [fill in] | [fill in] | [fill in] |
+| Confirmed only (audio + text) | 1.00 | 1.00 | 1.00 |
+| Commentator only (text) | 0.00 | 0.00 | 0.00 |
+| All events | 0.46 | 1.00 | 0.63 |
+
+gold.csv has 6 events. It was seeded from the system's confirmed events and then hand-checked, so the confirmed-only scores are optimistic. The commentator-only events were not verified against the video, so a score of 0 means unverified, not proven wrong.
 
 ## Limitations
 
